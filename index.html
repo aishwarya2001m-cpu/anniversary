@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A heartfelt anniversary page — Happy Anniversary, Papu!">
+<meta name="theme-color" content="#b12f52">
+<title>Happy Anniversary, Papu! ❤️</title>
+
+<!-- Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+/* ===== Respect reduced motion preference ===== */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ===== Body & Background ===== */
+body {
+  margin:0; padding:0;
+  font-family:'Great Vibes', cursive;
+  background: linear-gradient(135deg, #ff9a8b, #b12f52);
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+  scroll-behavior: smooth;
+}
+
+/* ===== Hero ===== */
+.hero {
+  display:flex; flex-direction:column; justify-content:center; align-items:center; height:100vh; padding:20px;
+}
+.hero h1 {
+  font-size:clamp(2.5rem, 10vw, 6rem); color:#fff2f2; margin:0;
+  text-shadow: 3px 3px 15px rgba(0,0,0,0.6);
+  animation: shimmer 3s infinite linear;
+}
+@keyframes shimmer {
+  0% {text-shadow:3px 3px 15px rgba(0,0,0,0.6);} 
+  50% {text-shadow:3px 3px 20px #fff;} 
+  100% {text-shadow:3px 3px 15px rgba(0,0,0,0.6);} 
+}
+
+/* ===== Cards ===== */
+.card {
+  background: rgba(0,0,0,0.5);
+  margin:40px auto;
+  padding:30px;
+  border-radius:25px;
+  max-width:750px;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+  font-size:2rem;
+  overflow:hidden;
+}
+h2 {
+  font-size:clamp(1.6rem, 4vw, 3rem); margin-bottom:15px;
+  background: linear-gradient(90deg,#ff9a8b,#b12f52);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: gradientShift 5s infinite alternate;
+}
+@keyframes gradientShift{
+  0% {background-position:0%;}
+  100% {background-position:100%;}
+}
+p { font-size:clamp(1.2rem, 2.2vw, 2rem); line-height:1.5; }
+
+/* ===== Gallery ===== */
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:10px;
+  margin-top:25px;
+}
+.gallery img {
+  width:100%; border-radius:15px; cursor:pointer;
+  transition: transform 0.7s, box-shadow 0.7s;
+  animation: kenburns 12s ease-in-out infinite alternate;
+}
+.gallery img:hover {
+  transform: scale(1.05);
+  box-shadow:0 15px 35px rgba(0,0,0,.5);
+}
+@keyframes kenburns {
+  0% {transform: scale(1) translate(0,0);} 
+  50% {transform: scale(1.08) translate(-5px,-5px);} 
+  100% {transform: scale(1) translate(0,0);} 
+}
+
+/* ===== Lightbox ===== */
+#lightbox { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); justify-content:center; align-items:center; z-index:30; }
+#lightbox[aria-hidden="false"] { display:flex; }
+#lightbox img { max-width:90%; max-height:90%; border-radius:25px; box-shadow:0 20px 50px rgba(0,0,0,.7); animation: kenburns 15s ease-in-out infinite alternate; }
+#lightbox .nav { position:absolute; top:50%; font-size:4rem; color:white; cursor:pointer; user-select:none; transform:translateY(-50%); padding:0 20px; background:transparent; border:none; }
+#lightbox .prev { left:0; } #lightbox .next { right:0; }
+
+/* ===== Button ===== */
+button.action {
+  background:#ff6f91;
+  color:white; border:none;
+  padding:18px 35px; border-radius:15px;
+  font-size:2.2rem; cursor:pointer;
+  margin-top:20px; text-shadow:1px 1px 5px rgba(0,0,0,0.4);
+  animation: bounce 2s infinite;
+}
+button.action:hover { background:#ff4b70; }
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);} }
+
+/* ===== Reveal Text ===== */
+.reveal { display:none; font-size:2.2rem; color:#fff2f2; margin-top:30px; text-shadow:2px 2px 8px rgba(0,0,0,0.5); }
+
+/* ===== Floating Hearts & Sparkles ===== */
+.hearts, .celebration, .particles { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:20; }
+.heart-float, .spark, .petal { position:absolute; font-size:30px; animation: floatUp 6s linear infinite; opacity:.8; }
+@keyframes floatUp{ to { transform: translateY(-120vh) rotate(360deg) scale(0.5); opacity:0;} }
+
+/* ===== Love Counter ===== */
+.count { font-size:clamp(1rem, 2vw, 2rem); margin-bottom:15px; }
+
+/* ===== Finger Trail ===== */
+.trail { position:fixed; pointer-events:none; font-size:18px; z-index:50; opacity:0.9; transform:translate(-50%,-50%) scale(1); animation: trailFade 0.8s forwards; }
+@keyframes trailFade { 0% {opacity:1; transform:translate(-50%, -50%) scale(1);} 100% {opacity:0; transform:translate(-50%, -50%) scale(0);} }
+
+/* small screen tweaks */
+@media (max-width:420px){ .card{ padding:18px; border-radius:18px; } }
+
+</style>
+</head>
+<body>
+
+<!-- Floating Hearts & Particles -->
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<div class="particles" id="particles" aria-hidden="true"></div>
+<div class="celebration" id="celebration" aria-hidden="true"></div>
+
+<!-- Music -->
+<audio id="loveSong" preload="none" controls aria-label="Play love song for Papu">
+  <source src="papu-song.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<!-- ===== Hero ===== -->
+<section class="hero"><h1>Happy Anniversary, Papu! ❤️</h1></section>
+
+<!-- ===== Our Story ===== -->
+<section class="card">
+  <h2>Our Story</h2>
+  <p>Papu… you loved me in silence for six long years. While I was growing, doubting, changing — you stayed. No demands. No pressure. Just love.</p>
+  <p>On 28.01.2021, when I finally said I love you, it wasn’t a beginning — it was a recognition. Of something that already felt like destiny.</p>
+</section>
+
+<!-- ===== Through Every Phase ===== -->
+<section class="card">
+  <h2>Through Every Phase</h2>
+  <p>You saw me in phases I was not confident about. You held me when I felt insecure. You stayed even when my silence was loud.</p>
+  <p>Yes, sometimes your words hurt me — not because you meant harm, but because I cared too deeply. And even then, I never once doubted your love.</p>
+  <p>We were learning. Growing. Becoming better — together.</p>
+</section>
+
+<!-- ===== Gallery ===== -->
+<section class="card">
+  <h2>Our Memories</h2>
+  <p>These aren’t just photos. They are proof — that love looked at us and stayed.</p>
+  <div class="gallery" id="gallery">
+    <img src="papu1.jpg" alt="Papu and me at the beach" loading="lazy">
+    <img src="papu2.jpg" alt="Smiling together" loading="lazy">
+    <img src="papu3.jpg" alt="Holding hands" loading="lazy">
+    <img src="papu4.jpg" alt="Candid laugh" loading="lazy">
+    <img src="papu5.jpg" alt="Sunset moment" loading="lazy">
+    <img src="papu6.jpg" alt="A day out" loading="lazy">
+  </div>
+</section>
+
+<!-- ===== What You Are ===== -->
+<section class="card">
+  <h2>What You Are To Me</h2>
+  <p>You are my calm after chaos. My safest place. My quiet strength.</p>
+  <p>When life gets heavy — hospitals, exams, long nights, I don’t imagine success. I imagine coming back to you.</p>
+  <p>Loving you feels steady. Certain. Like home.</p>
+</section>
+
+<!-- ===== Question ===== -->
+<section class="card">
+  <div class="count" id="count" aria-live="polite"></div>
+  <h2 class="question">Will you be mine forever, Papu? ♥️</h2>
+  <button type="button" class="action" id="yesBtn" aria-controls="reveal">Yes</button>
+  <div class="reveal" id="reveal" aria-hidden="true">
+    This isn’t just a yes to today.<br>It’s a yes to every version of us that’s yet to come.<br><br>
+    From 28.01.2021 to infinity — it’s you. Always you. ❤
+  </div>
+</section>
+
+<!-- ===== Lightbox ===== -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1">
+  <button class="nav prev" aria-label="Previous image">&#10094;</button>
+  <img src="" alt="Expanded memory">
+  <button class="nav next" aria-label="Next image">&#10095;</button>
+</div>
+
+
+<!-- Script moved to bottom and wrapped in DOMContentLoaded for safety -->
+<script>
+(function(){
+  document.addEventListener('DOMContentLoaded', function(){
+    // ===== Floating Hearts & Sparkles =====
+    const emojis=['❤','💖','💞','💗'];
+    const heartsEl=document.getElementById('hearts');
+    const particlesEl=document.getElementById('particles');
+    const celebration=document.getElementById('celebration');
+
+    // simple cap to avoid too many elements
+    const MAX_FLOATERS = 30;
+    function countChildren(el){ return el ? el.childElementCount : 0; }
+
+    // play on user gesture (keeps autoplay-friendly behavior but requires user)
+    document.addEventListener('click',function(){
+      const audio=document.getElementById('loveSong');
+      try{ if(audio && audio.paused){ audio.play(); } }catch(e){ /* ignore */ }
+    },{once:true});
+
+    // Floating hearts (throttled)
+    setInterval(()=>{
+      if(countChildren(heartsEl) < MAX_FLOATERS){
+        const h=document.createElement('div');
+        h.className='heart-float';
+        h.style.left=Math.random()*100+'vw';
+        h.style.fontSize=(18+Math.random()*20)+'px';
+        h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+        heartsEl.appendChild(h);
+        setTimeout(()=>h.remove(),9000);
+      }
+    },900);
+
+    // Sparkles
+    setInterval(()=>{
+      if(countChildren(particlesEl) < MAX_FLOATERS){
+        const s=document.createElement('div');
+        s.className='heart-float';
+        s.style.left=Math.random()*100+'vw';
+        s.style.fontSize=(10+Math.random()*12)+'px';
+        s.textContent='✨';
+        particlesEl.appendChild(s);
+        setTimeout(()=>s.remove(),6000);
+      }
+    },600);
+
+    // ===== Love Counter =====
+    const start=new Date('2021-01-28T00:00:00');
+    function tick(){
+      const now=new Date();
+      const diff=now-start;
+      const days=Math.floor(diff/86400000);
+      const hrs=Math.floor((diff%86400000)/3600000);
+      const mins=Math.floor((diff%3600000)/60000);
+      const el=document.getElementById('count');
+      if(el) el.innerText=`We’ve been choosing each other for ${days} days, ${hrs} hours, ${mins} minutes.`;
+    }
+    tick(); setInterval(tick,60000);
+
+    // ===== YES Button Celebration =====
+    function sayYes(){
+      const reveal = document.getElementById('reveal');
+      if(!reveal) return;
+      reveal.style.display='block';
+      reveal.setAttribute('aria-hidden','false');
+      for(let i=0;i<60;i++){ // fewer elements than before
+        setTimeout(()=>{
+          const h=document.createElement('div'); h.className='heart-float'; h.style.left=Math.random()*100+'vw'; h.style.fontSize=(18+Math.random()*25)+'px'; h.textContent=emojis[Math.floor(Math.random()*emojis.length)]; celebration.appendChild(h);
+          const s=document.createElement('div'); s.className='heart-float'; s.style.left=Math.random()*100+'vw'; s.style.fontSize=(12+Math.random()*20)+'px'; s.textContent='✨'; celebration.appendChild(s);
+          const p=document.createElement('div'); p.className='heart-float'; p.style.left=Math.random()*100+'vw'; p.style.fontSize=(16+Math.random()*15)+'px'; p.textContent='🌹'; celebration.appendChild(p);
+          setTimeout(()=>{ try{ h.remove(); s.remove(); p.remove(); }catch(e){} },6000);
+        }, i*50);
+      }
+    }
+    const yesBtn = document.getElementById('yesBtn');
+    if(yesBtn) yesBtn.addEventListener('click', sayYes);
+
+    // ===== Lightbox Slideshow =====
+    const galleryImgs=document.querySelectorAll('.gallery img');
+    const lightbox=document.getElementById('lightbox');
+    const lightboxImg=lightbox ? lightbox.querySelector('img') : null;
+    const prevBtn = lightbox ? lightbox.querySelector('.prev') : null;
+    const nextBtn = lightbox ? lightbox.querySelector('.next') : null;
+    let currentIndex=0;
+
+    function openLightbox(i){
+      currentIndex = ((i%galleryImgs.length)+galleryImgs.length)%galleryImgs.length;
+      if(lightboxImg) lightboxImg.src = galleryImgs[currentIndex].src;
+      if(lightbox){
+        lightbox.setAttribute('aria-hidden','false');
+        lightbox.focus();
+      }
+    }
+    function closeLightbox(){
+      if(lightbox){ lightbox.setAttribute('aria-hidden','true'); }
+    }
+
+    galleryImgs.forEach((img,i)=>{
+      img.addEventListener('click',()=>openLightbox(i));
+      img.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') openLightbox(i); });
+      img.setAttribute('tabindex','0');
+    });
+    if(prevBtn) prevBtn.addEventListener('click',()=>{ currentIndex=(currentIndex-1+galleryImgs.length)%galleryImgs.length; if(lightboxImg) lightboxImg.src=galleryImgs[currentIndex].src; });
+    if(nextBtn) nextBtn.addEventListener('click',()=>{ currentIndex=(currentIndex+1)%galleryImgs.length; if(lightboxImg) lightboxImg.src=galleryImgs[currentIndex].src; });
+
+    if(lightbox){
+      lightbox.addEventListener('click',(e)=>{ if(e.target===lightbox) closeLightbox(); });
+      document.addEventListener('keydown',(e)=>{
+        if(lightbox.getAttribute('aria-hidden')==='false'){
+          if(e.key==='Escape') closeLightbox();
+          if(e.key==='ArrowLeft') { currentIndex=(currentIndex-1+galleryImgs.length)%galleryImgs.length; if(lightboxImg) lightboxImg.src=galleryImgs[currentIndex].src; }
+          if(e.key==='ArrowRight') { currentIndex=(currentIndex+1)%galleryImgs.length; if(lightboxImg) lightboxImg.src=galleryImgs[currentIndex].src; }
+        }
+      });
+    }
+
+    // ===== Finger / Mouse Trail =====
+    const trailEmojis = ['✨','❤','💖','💞','🌹','💗'];
+    function createTrail(x, y){
+      const span=document.createElement('div');
+      span.className='trail';
+      span.style.left=x+'px'; span.style.top=y+'px';
+      span.textContent=trailEmojis[Math.floor(Math.random()*trailEmojis.length)];
+      span.style.fontSize=(12+Math.random()*18)+'px';
+      document.body.appendChild(span);
+      setTimeout(()=>span.remove(),800);
+    }
+    document.addEventListener('mousemove', e=>createTrail(e.clientX, e.clientY));
+    // Keep touch handlers passive so we don't block native scrolling
+    document.addEventListener('touchmove', e=>{ for(let t of e.touches) createTrail(t.clientX, t.clientY); }, {passive:true});
+
+  });
+})();
+</script>
+
+</body>
+</html>
